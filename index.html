@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historia y Evolución de Internet</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #020617, #000);
+      color: #e5e7eb;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: relative;
+      background: linear-gradient(120deg, #ff0080, #7928ca, #00e5ff);
+      background-size: 300% 300%;
+      padding: 5.5rem 1rem 4.5rem;
+      text-align: center;
+      animation: fadeDown 1.2s ease, rgb 8s linear infinite;
+      overflow: hidden;
+    }
+
+    .header-image {
+      position: absolute;
+      inset: 0;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/9/9b/Internet_map_1024.jpg') center/cover no-repeat;
+      opacity: 0.18;
+      filter: saturate(140%) blur(1px);
+      z-index: 0;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.08), transparent 60%);
+      pointer-events: none;
+    }
+
+    header h1 {
+      font-size: 3.1rem;
+      margin-bottom: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #00e5ff, #ff00ff, #00ff99);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 25px rgba(0,229,255,0.35);
+    }
+
+    header p {
+      max-width: 950px;
+      margin: 0 auto;
+      font-size: 1.15rem;
+      color: #e0f2fe;
+      opacity: 0.95;
+      text-shadow: 0 0 12px rgba(0,255,255,0.25);
+    }
+
+    .timeline-wrapper {
+      position: relative;
+      padding: 4rem 1rem 5rem;
+    }
+
+    .timeline {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      overflow-x: auto; /* se mantiene scroll manual */
+      padding: 3rem 3rem;
+      scroll-behavior: smooth;
+    }
+
+    .line {
+      position: absolute;
+      top: 55%;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, red, magenta, blue, cyan, lime, red);
+      background-size: 300% 300%;
+      opacity: 0.85;
+      animation: rgb 5s linear infinite;
+    }
+
+    .event {
+      position: relative;
+      min-width: 320px;
+      z-index: 2;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .arrow {
+      position: absolute;
+      right: -55px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2.4rem;
+      color: #fff;
+      text-shadow: 0 0 10px magenta, 0 0 20px cyan, 0 0 30px lime;
+      animation: pulse 1.3s infinite;
+    }
+
+    .card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(2,6,23,0.95), rgba(2,6,23,0.85));
+      border-radius: 1.8rem;
+      padding: 1.6rem;
+      box-shadow: 0 0 25px rgba(255,0,255,0.4), 0 0 45px rgba(0,255,255,0.35), 0 0 65px rgba(0,255,0,0.25);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 2rem;
+      background: linear-gradient(120deg, red, magenta, blue, cyan, lime, red);
+      background-size: 400% 400%;
+      animation: rgb 6s linear infinite;
+      z-index: -1;
+      filter: blur(14px);
+    }
+
+    .card:hover {
+      transform: translateY(-14px) scale(1.03);
+      box-shadow: 0 50px 110px rgba(0,0,0,0.9);
+    }
+
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 1.2rem;
+      margin-bottom: 1rem;
+      border: 2px solid rgba(99,102,241,0.35);
+    }
+
+    .year {
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 0.3rem;
+      font-size: 1.15rem;
+    }
+
+    h3 {
+      margin: 0.2rem 0 0.7rem 0;
+      font-size: 1.2rem;
+      color: #f8fafc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #020617;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.4; }
+      50% { opacity: 1; }
+      100% { opacity: 0.4; }
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 15px #22d3ee; }
+      to { box-shadow: 0 0 35px #6366f1; }
+    }
+
+    @keyframes rgb {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @media (max-width: 768px) {
+      .line, .arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-image"></div>
+  <div class="header-content">
+    <h1>Historia y Evolución de Internet</h1>
+    <p>Esta línea del tiempo presenta los hechos más importantes en la historia y evolución de Internet, desde la creación de ARPANET en 1969 hasta los avances más recientes de la Web. Muestra cómo Internet ha evolucionado tecnológicamente y su impacto en la comunicación y el acceso a la información.</p>
+  </div>
+</header>
+
+<div class="timeline-wrapper">
+  <div class="line"></div>
+
+  <section class="timeline">
+
+    <div class="event"><div class="card"><img src="img/arp.jpg" alt="ARPANET"><div class="year">1969</div><h3>Creación de ARPANET</h3><p>Primer proyecto de red que conectó universidades y sentó las bases de Internet.</p></div><div class="arrow">➜</div></div>
+
+    <div class="event"><div class="card"><img src="img/corr.png" alt="Correo electrónico"><div class="year">1971</div><h3>Primer correo electrónico</h3><p>Ray Tomlinson desarrolla el email e introduce el símbolo @.</p></div><div class="arrow">➜</div></div>
+
+    <div class="event"><div class="card"><img src="img/TCP-IP.jpg" alt="TCP/IP"><div class="year">1983</div><h3>Protocolo TCP/IP</h3><p>Se convierte en el estándar para la comunicación entre redes.</p></div><div class="arrow">➜</div></div>
+
+    <div class="event"><div class="card"><img src="img/DNS.jpg" alt="DNS"><div class="year">1984</div><h3>Creación del DNS</h3><p>Permite usar nombres de dominio en lugar de direcciones numéricas.</p></div><div class="arrow">➜</div></div>
+
+    <div class="event"><div class="card"><img src="img/WWW.jpg" alt="World Wide Web"><div class="year">1991</div><h3>Nacimiento de la World Wide Web</h3><p>Tim Berners-Lee revoluciona el acceso a la información.</p></div><div class="arrow">➜</div></div>
+
+    <div class="event"><div class="card"><img src="img/nave.jpg" alt="Mosaic"><div class="year">1993</div><h3>Primeros navegadores</h3><p>Mosaic populariza la navegación gráfica.</p></div><div class="arrow">➜</div></div>
+
+    <div class="event"><div class="card"><img src="img/EVO.jpeg" alt="Web 2.0"><div class="year">2004</div><h3>Evolución a la Web 2.0</h3><p>La web se vuelve interactiva y social.</p></div><div class="arrow">➜</div></div>
+
+    <div class="event"><div class="card"><img src="img/internet-movil.jpg" alt="Internet móvil"><div class="year">2007</div><h3>Internet móvil</h3><p>Acceso a Internet desde dispositivos móviles.</p></div><div class="arrow">➜</div></div>
+
+    <div class="event"><div class="card"><img src="img/Nube.webp" alt="Nube"><div class="year">2010</div><h3>Computación en la nube</h3><p>Almacenamiento y aplicaciones en línea.</p></div><div class="arrow">➜</div></div>
+
+    <div class="event"><div class="card"><img src="img/IA-2.jpg" alt="IA"><div class="year">2020 - Actualidad</div><h3>Avances recientes</h3><p>IA, automatización y Web 3.0 transforman Internet.</p></div></div>
+
+  </section>
+</div>
+
+<footer>
+  <p>Estudiante: José Antonio Valdez Merino | Asignatura: Base de Datos | Docente: Licdo. Oscar Romero</p>
+</footer>
+
+<!-- Auto scroll eliminado -->
+
+</body>
+</html>
